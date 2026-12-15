@@ -13,17 +13,19 @@ public class LoginPage {
     private final SelenideElement loginButton = $("[data-test-id=action-login]");
     private final SelenideElement errorNotification = $("[data-test-id=error-notification]");
 
-    public VerificationPage validLogin(DataHelper.AuthInfo info) {
+    private void fillFormAndSubmit(DataHelper.AuthInfo info) {
         loginInput.setValue(info.getLogin());
         passwordInput.setValue(info.getPassword());
         loginButton.click();
+    }
+
+    public VerificationPage validLogin(DataHelper.AuthInfo info) {
+        fillFormAndSubmit(info);
         return new VerificationPage();
     }
 
     public LoginPage invalidLogin(DataHelper.AuthInfo info) {
-        loginInput.setValue(info.getLogin());
-        passwordInput.setValue(info.getPassword());
-        loginButton.click();
+        fillFormAndSubmit(info);
         return this;
     }
 

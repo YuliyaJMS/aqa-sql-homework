@@ -15,8 +15,12 @@ dependencies {
     testImplementation 'com.codeborne:selenide:6.19.0'
     testImplementation 'mysql:mysql-connector-java:8.0.33'
     testImplementation 'commons-dbutils:commons-dbutils:1.8.1'
+    testCompileOnly 'org.projectlombok:lombok:1.18.26'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.26'
 }
 
 test {
     useJUnitPlatform()
+    systemProperty 'chromeoptions.prefs',
+            System.getProperty('chromeoptions.prefs', "profile.password_manager_leak_detection=false")
 }
